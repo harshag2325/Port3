@@ -146,3 +146,16 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
  .preview{top:60px;width:100%;max-width:405px;padding:18px}
  .profile:last-child .preview{left:auto;right:0}
 }
+
+/* Direct contact options */
+.direct-contact,.contact-divider{display:flex;max-width:620px;gap:14px;align-items:center}
+.direct-contact{animation:enter .5s ease-out}
+.direct-contact a{flex:1;background:white;border-color:#c5c6c9;gap:11px}
+.direct-contact a:hover{background:#edf1ff;border-color:var(--blue);color:#143ebf}
+.contact-divider{margin:27px 0;color:#565962;font-size:14px}
+.contact-divider::before,.contact-divider::after{content:"";height:1px;background:var(--line);flex:1}
+@media(max-width:480px){
+ .direct-contact{gap:8px}
+ .direct-contact a{padding:0 6px;gap:7px;font-size:14px}
+ .direct-contact svg:first-child{width:19px}
+}
