@@ -39,3 +39,45 @@ if (form) {
   });
   window.addEventListener('pageshow', () => { status.textContent = ''; });
 }
+
+// Keep a preview open while the pointer moves into the card.
+const profiles = [...document.querySelectorAll('.profile')];
+let closeTimer;
+function previewProfile(active) {
+  clearTimeout(closeTimer);
+  for (const item of profiles) item.open = item === active;
+}
+for (const item of profiles) {
+  const trigger = item.querySelector('summary');
+  trigger.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') previewProfile(item);
+  });
+  trigger.addEventListener('focus', () => {
+    if (trigger.matches(':focus-visible')) previewProfile(item);
+  });
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    previewProfile(item.open ? null : item);
+  });
+  item.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  item.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && item.open && !item.matches(':focus-within')) {
+      closeTimer = setTimeout(() => previewProfile(null), 220);
+    }
+  });
+  item.addEventListener('focusout', event => {
+    if (!item.contains(event.relatedTarget) && item.open) previewProfile(null);
+  });
+}
+if (profiles.length) {
+  document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('.profile')) previewProfile(null);
+  });
+  document.addEventListener('keydown', event => {
+    const current = profiles.find(item => item.open);
+    if (event.key === 'Escape' && current) {
+      if (current.matches(':focus-within')) current.querySelector('summary').focus();
+      previewProfile(null);
+    }
+  });
+}

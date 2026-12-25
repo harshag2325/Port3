@@ -108,3 +108,41 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
  *{animation:none!important;transition:none!important}
  .pending{opacity:1}
 }
+
+/* More page profile previews */
+.actions:has(.profile){position:relative;align-items:flex-start;min-height:490px;align-content:flex-start}
+.profile{--accent:#284fee}
+.profile:first-of-type{--accent:#ae5600}
+.profile summary{list-style:none;user-select:none}
+.profile summary::-webkit-details-marker{display:none}
+.profile summary svg{transition:transform .2s}
+.profile[open] summary{background:var(--ink);transform:none}
+.profile[open] summary svg{transform:rotate(180deg)}
+.preview{position:absolute;top:100%;left:0;width:min(370px,90vw);z-index:2;border:1px solid var(--line);padding:23px;background:white;border-radius:22px;box-shadow:0 16px 48px #161e3014}
+.profile[open] .preview{animation:enter .24s ease-out}
+.who{display:flex;gap:14px;align-items:center}
+.who img{border-radius:50%}
+.who h2{font-size:23px;letter-spacing:-.04em;margin-bottom:2px}
+.who small,.visit{color:var(--accent)}
+.preview dl{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f6f4;border-radius:13px;margin:20px 0;padding:15px 0}
+.preview dl div{display:flex;flex-direction:column-reverse;align-items:center;gap:5px}
+.preview dd{margin:0;font-size:20px;font-weight:bold;letter-spacing:-.045em}
+.preview dt,.source{font-size:12px;color:#555960}
+.preview h3{font-size:15px;margin:0 0 10px}
+.bar,.repo{display:flex;align-items:center;gap:14px;min-height:31px;font-size:14px;justify-content:space-between}
+.bar{display:grid;grid-template-columns:56px 1fr 28px;font-variant-numeric:tabular-nums}
+.bar i{background:linear-gradient(to right,#ffa51c var(--size),#efefef var(--size));height:7px;border-radius:10px}
+.source{border-top:1px solid var(--line);padding:15px 0 10px;margin-top:15px}
+.visit:hover,.repo:hover{text-decoration:underline}
+@media(min-width:761px){
+ .profile{position:relative}
+ .preview{top:calc(100% + 12px);left:-65px}
+ .preview:before{content:"";position:absolute;top:-14px;height:15px;left:0;right:0}
+}
+@media(max-width:760px){
+ .actions:has(.profile){display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+ .actions:has(.profile)>.btn{display:none}
+ .profile summary{width:100%}
+ .preview{top:60px;width:100%;max-width:405px;padding:18px}
+ .profile:last-child .preview{left:auto;right:0}
+}
