@@ -59,7 +59,7 @@ h2{font-size:clamp(30px,3.3vw,48px)}
 .card:hover .scan{animation:scan 1.5s infinite alternate}
 .card:hover .route{stroke-dasharray:240;animation:draw .85s}
 .about{margin-bottom:clamp(40px,6vw,70px)}
-.about p{margin:18px 0;max-width:72ch}
+.about p{margin:18px 0;max-width:none}
 footer{padding:32px 0;font-size:15px}
 form{max-width:620px}
 input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;padding:15px;width:100%;border:1px solid #aaa;resize:vertical}
@@ -141,7 +141,10 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
 .profile summary::-webkit-details-marker{display:none}
 .identity,.toggle,.metrics{display:flex;align-items:center;gap:20px}
 .identity{background:var(--tint);padding:32px}
-.identity svg{color:var(--accent);background:white;border-radius:16px;padding:12px}
+.profile-link{position:relative;display:flex;flex:none;color:var(--accent);background:white;border-radius:16px;transition:transform .2s,box-shadow .2s}
+.profile-link svg:first-child{padding:12px}
+.profile-link svg:last-child{position:absolute;top:-5px;right:-5px;width:21px;height:21px;padding:5px;border-radius:50%;background:var(--accent);color:white}
+.profile-link:is(:hover,:focus-visible){color:var(--accent);transform:translateY(-3px);box-shadow:0 6px 15px #18223620}
 .identity strong{display:block;font-size:30px;letter-spacing:-.05em}
 .identity small,.toggle,.visit{color:var(--accent)}
 .metrics{margin:32px 0;gap:0}
