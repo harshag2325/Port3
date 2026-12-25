@@ -40,14 +40,14 @@ strong{color:var(--ink)}
 .visual:hover .photo{transform:rotate(-5deg) scale(1.035)}
 .rays{width:20%;top:1%;left:1%;animation:pop .5s .55s both}
 .sticker{width:21%;bottom:5%;right:6%;rotate:14deg;filter:drop-shadow(0 5px 3px #0002);animation:pop .55s .65s both,float 4s 1.3s ease-in-out infinite}
-.work,.about,.job,footer{border-top:1px solid var(--line);padding-top:44px}
+.work,.about,footer{border-top:1px solid var(--line);padding-top:44px}
 .row{margin-bottom:32px}
 h2{font-size:clamp(30px,3.3vw,48px)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{position:relative}
-.card h2,.job h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.045em;margin:8px 0 14px}
+.card h2{font-size:clamp(24px,2vw,32px);letter-spacing:-.045em;margin:8px 0 14px}
 .card a:after{content:"";position:absolute;inset:0}
-.card p,.job p{font-size:17px;margin-bottom:16px}
+.card p{font-size:17px;margin-bottom:16px}
 .art{border-radius:18px;display:grid;place-items:center;background:var(--bg);margin-bottom:22px;overflow:hidden}
 #work0{--bg:#dbe4ff;color:inherit}
 #work1{--bg:#ffe7cb}
@@ -60,9 +60,6 @@ h2{font-size:clamp(30px,3.3vw,48px)}
 .card:hover .route{stroke-dasharray:240;animation:draw .85s}
 .about{margin-top:70px}
 .about p{margin:18px 0;max-width:72ch}
-.job{display:flex;align-items:center;gap:5%;padding:32px 0}
-.job img{width:16%;max-height:90px;object-fit:contain}
-.job p{max-width:74ch;margin:0}
 footer{padding:32px 0;font-size:15px}
 form{max-width:620px}
 input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;padding:15px;width:100%;border:1px solid #aaa;resize:vertical}
@@ -94,8 +91,6 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
  .hero h1{font-size:clamp(68px,19vw,100px);margin:19px 0 22px}
  .intro p{max-width:48ch;margin-bottom:22px}
  .visual{width:min(90%,390px);margin:auto}
- .job{align-items:flex-start;flex-direction:column;gap:20px}
- .job img{width:95px;max-height:64px}
  .row{gap:6px;font-size:14px}
  .row h2{font-size:clamp(23px,6.6vw,34px)}
  .art svg{width:min(92%,360px)}
@@ -110,43 +105,6 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
 }
 
 /* More page profile previews */
-.actions:has(.profile){position:relative;align-items:flex-start;min-height:490px;align-content:flex-start}
-.profile{--accent:#284fee}
-.profile:first-of-type{--accent:#ae5600}
-.profile summary{list-style:none;user-select:none}
-.profile summary::-webkit-details-marker{display:none}
-.profile summary svg{transition:transform .2s}
-.profile[open] summary{background:var(--ink);transform:none}
-.profile[open] summary svg{transform:rotate(180deg)}
-.preview{position:absolute;top:100%;left:0;width:min(370px,90vw);z-index:2;border:1px solid var(--line);padding:23px;background:white;border-radius:22px;box-shadow:0 16px 48px #161e3014}
-.profile[open] .preview{animation:enter .24s ease-out}
-.who{display:flex;gap:14px;align-items:center}
-.who img{border-radius:50%}
-.who h2{font-size:23px;letter-spacing:-.04em;margin-bottom:2px}
-.who small,.visit{color:var(--accent)}
-.preview dl{display:grid;grid-template-columns:repeat(3,1fr);background:#f6f6f4;border-radius:13px;margin:20px 0;padding:15px 0}
-.preview dl div{display:flex;flex-direction:column-reverse;align-items:center;gap:5px}
-.preview dd{margin:0;font-size:20px;font-weight:bold;letter-spacing:-.045em}
-.preview dt,.source{font-size:12px;color:#555960}
-.preview h3{font-size:15px;margin:0 0 10px}
-.bar,.repo{display:flex;align-items:center;gap:14px;min-height:31px;font-size:14px;justify-content:space-between}
-.bar{display:grid;grid-template-columns:56px 1fr 28px;font-variant-numeric:tabular-nums}
-.bar i{background:linear-gradient(to right,#ffa51c var(--size),#efefef var(--size));height:7px;border-radius:10px}
-.source{border-top:1px solid var(--line);padding:15px 0 10px;margin-top:15px}
-.visit:hover,.repo:hover{text-decoration:underline}
-@media(min-width:761px){
- .profile{position:relative}
- .preview{top:calc(100% + 12px);left:-65px}
- .preview:before{content:"";position:absolute;top:-14px;height:15px;left:0;right:0}
-}
-@media(max-width:760px){
- .actions:has(.profile){display:grid;grid-template-columns:1fr 1fr;min-height:520px}
- .actions:has(.profile)>.btn{display:none}
- .profile summary{width:100%}
- .preview{top:60px;width:100%;max-width:405px;padding:18px}
- .profile:last-child .preview{left:auto;right:0}
-}
-
 /* Direct contact options */
 .direct-contact,.contact-divider{display:flex;max-width:620px;gap:14px;align-items:center}
 .direct-contact{animation:enter .5s ease-out}
@@ -158,4 +116,76 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
  .direct-contact{gap:8px}
  .direct-contact a{padding:0 6px;gap:7px;font-size:14px}
  .direct-contact svg:first-child{width:19px}
+}
+
+/* Experience uses the same image, date and text layout as Projects. */
+.careers{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:36px}
+.careers .card:nth-child(1){--bg:#dbe4ff}
+.careers .card:nth-child(2){--bg:#ffe7cb}
+.careers .card:nth-child(3){--bg:#d8eee1}
+.careers .card:nth-child(4){--bg:#eee1fa}
+.careers .art{aspect-ratio:1.68}
+.emblem{display:grid;place-items:center;width:45%;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 0 16px #ffffff45,0 0 0 33px #ffffff35,0 0 0 51px #ffffff25;transition:transform .4s}
+.emblem img{width:80%;height:80%;object-fit:contain;border-radius:15%}
+.careers .card:hover .emblem{transform:scale(1.09)}
+.careers h2{font-size:clamp(23px,1.8vw,28px);text-wrap:balance}
+@media(max-width:1150px){.careers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.careers{grid-template-columns:1fr}}
+
+/* Coding profiles */
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.profile{--accent:#1941c2;--tint:#e1e9ff;border:1px solid var(--line);background:white;border-radius:22px;overflow:hidden;transition:box-shadow .25s}
+.profile:first-child{--accent:#954400;--tint:#ffe7cb}
+.profile[open]{box-shadow:0 16px 36px #17191e0c}
+.profile summary{list-style:none;cursor:pointer;outline-offset:-5px}
+.profile summary::-webkit-details-marker{display:none}
+.identity,.toggle,.metrics,.resume-strip{display:flex;align-items:center;gap:20px}
+.identity{background:var(--tint);padding:32px}
+.identity svg{color:var(--accent);background:white;border-radius:16px;padding:12px}
+.identity strong,.resume-strip h2{display:block;font-size:30px;letter-spacing:-.05em}
+.identity small,.toggle,.visit{color:var(--accent)}
+.metrics{margin:32px 0;gap:0}
+.metrics span{width:33.33%;text-align:center;font-size:14px;color:#51545b}
+.metrics span+span{border-left:1px solid var(--line)}
+.metrics strong{display:block;font-size:clamp(24px,2.45vw,36px);letter-spacing:-.05em;margin-bottom:5px}
+.toggle{border-top:1px solid #eee;padding:20px 28px;font-weight:bold;justify-content:space-between}
+.toggle svg{transition:transform .25s}
+.profile[open] .toggle svg{transform:rotate(180deg)}
+.preview{padding:0 28px 24px}
+.profile[open] .preview{animation:enter .25s ease-out}
+.preview h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.visit{display:inline-block;margin-top:18px}
+.visit:hover,.repo:hover{text-decoration:underline}
+.source{font-size:14px;margin:16px 0 32px}
+.resume-strip{border-top:1px solid var(--line);padding-top:32px}
+.resume-strip img{border-radius:50%}
+.resume-strip p{margin:3px 0 0;font-size:16px}
+.resume-strip a{margin-left:auto}
+
+/* Center the form and contact links on the same axis. */
+.contact{width:min(100%,700px);margin-inline:auto;padding-block:clamp(32px,5vh,72px)}
+.contact h1{text-align:center;margin-bottom:28px}
+.contact>*{max-width:none}
+.contact form{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.contact label{min-width:0;font-weight:600}
+.contact input,.contact textarea{font-weight:400;margin-bottom:20px}
+.contact form>:nth-child(n+3){grid-column:1/-1}
+.contact button{justify-self:center;min-width:220px}
+.contact [role=status]{text-align:center}
+@media(max-width:760px){
+ .profiles{grid-template-columns:1fr;gap:18px}
+ .identity{padding:22px}
+ .toggle{padding:18px;font-size:15px}
+ .metrics{margin:23px 0}
+ .metrics span{font-size:12px}
+ .preview{padding:0 18px 22px}
+ .resume-strip{flex-wrap:wrap;gap:12px}
+ .resume-strip h2{font-size:23px}
+ .resume-strip p{font-size:14px}
+ .resume-strip img{width:54px;height:54px}
+ .resume-strip a{width:100%;margin-top:10px}
+}
+@media(max-width:570px){
+ .contact form{grid-template-columns:1fr}
+ .contact button{width:100%}
 }
