@@ -40,44 +40,47 @@ if (form) {
   window.addEventListener('pageshow', () => { status.textContent = ''; });
 }
 
-// Keep a preview open while the pointer moves into the card.
-const profiles = [...document.querySelectorAll('.profile')];
-let closeTimer;
-function previewProfile(active) {
-  clearTimeout(closeTimer);
-  for (const item of profiles) item.open = item === active;
-}
-for (const item of profiles) {
-  const trigger = item.querySelector('summary');
-  trigger.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') previewProfile(item);
+// Hover gives a temporary preview. Native details controls handle taps and keys.
+for (const card of document.querySelectorAll('.profile')) {
+  const panel = card.querySelector('details');
+  const summary = panel.querySelector('summary');
+  let temporary = false;
+  let timer;
+
+  function closePanel() {
+    clearTimeout(timer);
+    temporary = false;
+    panel.open = false;
+  }
+
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || panel.open || !matchMedia('(hover: hover)').matches) return;
+    timer = setTimeout(() => {
+      if (panel.open || !card.matches(':hover')) return;
+      temporary = true;
+      panel.open = true;
+    }, 180);
   });
-  trigger.addEventListener('focus', () => {
-    if (trigger.matches(':focus-visible')) previewProfile(item);
+
+  card.addEventListener('pointerleave', () => {
+    clearTimeout(timer);
+    if (temporary && !panel.querySelector('.preview:focus-within')) closePanel();
   });
-  trigger.addEventListener('click', event => {
-    event.preventDefault();
-    previewProfile(item.open ? null : item);
+
+  summary.addEventListener('click', event => {
+    clearTimeout(timer);
+    // A mouse click on the temporary preview keeps it open.
+    if (temporary && event.detail > 0) event.preventDefault();
+    temporary = false;
   });
-  item.addEventListener('pointerenter', () => clearTimeout(closeTimer));
-  item.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && item.open && !item.matches(':focus-within')) {
-      closeTimer = setTimeout(() => previewProfile(null), 220);
-    }
+
+  panel.addEventListener('focusout', event => {
+    if (temporary && !card.matches(':hover') && !panel.contains(event.relatedTarget)) closePanel();
   });
-  item.addEventListener('focusout', event => {
-    if (!item.contains(event.relatedTarget) && item.open) previewProfile(null);
-  });
-}
-if (profiles.length) {
-  document.addEventListener('pointerdown', event => {
-    if (!event.target.closest('.profile')) previewProfile(null);
-  });
+
   document.addEventListener('keydown', event => {
-    const current = profiles.find(item => item.open);
-    if (event.key === 'Escape' && current) {
-      if (current.matches(':focus-within')) current.querySelector('summary').focus();
-      previewProfile(null);
-    }
+    if (event.key !== 'Escape') return;
+    if (panel.matches(':focus-within')) summary.focus();
+    closePanel();
   });
 }

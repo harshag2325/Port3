@@ -104,7 +104,6 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
  .pending{opacity:1}
 }
 
-/* More page profile previews */
 /* Direct contact options */
 .direct-contact,.contact-divider{display:flex;max-width:620px;gap:14px;align-items:center}
 .direct-contact{animation:enter .5s ease-out}
@@ -136,13 +135,14 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
 .profiles{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 .profile{--accent:#1941c2;--tint:#e1e9ff;border:1px solid var(--line);background:white;border-radius:22px;overflow:hidden;transition:box-shadow .25s}
 .profile:first-child{--accent:#954400;--tint:#ffe7cb}
-.profile[open]{box-shadow:0 16px 36px #17191e0c}
-.profile summary{list-style:none;cursor:pointer;outline-offset:-5px}
+.profile:has(details[open]){box-shadow:0 16px 36px #17191e0c}
+.profile summary{list-style:none;transition:background .2s;cursor:pointer;outline-offset:-5px}
+.profile summary:is(:hover,:focus-visible){background:var(--tint)}
 .profile summary::-webkit-details-marker{display:none}
-.identity,.toggle,.metrics,.resume-strip{display:flex;align-items:center;gap:20px}
+.identity,.toggle,.metrics{display:flex;align-items:center;gap:20px}
 .identity{background:var(--tint);padding:32px}
 .identity svg{color:var(--accent);background:white;border-radius:16px;padding:12px}
-.identity strong,.resume-strip h2{display:block;font-size:30px;letter-spacing:-.05em}
+.identity strong{display:block;font-size:30px;letter-spacing:-.05em}
 .identity small,.toggle,.visit{color:var(--accent)}
 .metrics{margin:32px 0;gap:0}
 .metrics span{width:33.33%;text-align:center;font-size:14px;color:#51545b}
@@ -150,17 +150,13 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
 .metrics strong{display:block;font-size:clamp(24px,2.45vw,36px);letter-spacing:-.05em;margin-bottom:5px}
 .toggle{border-top:1px solid #eee;padding:20px 28px;font-weight:bold;justify-content:space-between}
 .toggle svg{transition:transform .25s}
-.profile[open] .toggle svg{transform:rotate(180deg)}
-.preview{padding:0 28px 24px}
-.profile[open] .preview{animation:enter .25s ease-out}
+.profile details[open] .toggle svg{transform:rotate(180deg)}
+.preview{padding:12px 28px 24px}
+.profile details[open] .preview{animation:enter .25s ease-out}
 .preview h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .visit{display:inline-block;margin-top:18px}
 .visit:hover,.repo:hover{text-decoration:underline}
 .source{font-size:14px;margin:16px 0 32px}
-.resume-strip{border-top:1px solid var(--line);padding-top:32px}
-.resume-strip img{border-radius:50%}
-.resume-strip p{margin:3px 0 0;font-size:16px}
-.resume-strip a{margin-left:auto}
 
 /* Center the form and contact links on the same axis. */
 .contact{width:min(100%,700px);margin-inline:auto;padding-block:clamp(32px,5vh,72px)}
@@ -178,14 +174,21 @@ input,textarea{display:block;font:inherit;margin:10px 0 24px;border-radius:12px;
  .toggle{padding:18px;font-size:15px}
  .metrics{margin:23px 0}
  .metrics span{font-size:12px}
- .preview{padding:0 18px 22px}
- .resume-strip{flex-wrap:wrap;gap:12px}
- .resume-strip h2{font-size:23px}
- .resume-strip p{font-size:14px}
- .resume-strip img{width:54px;height:54px}
- .resume-strip a{width:100%;margin-top:10px}
+ .preview{padding:10px 18px 22px}
 }
 @media(max-width:570px){
  .contact form{grid-template-columns:1fr}
  .contact button{width:100%}
+}
+
+.bar,.repo{display:grid;gap:12px;align-items:center;min-height:44px;font-size:15px}
+.bar{grid-template-columns:62px 1fr 32px;font-variant-numeric:tabular-nums;text-align:right}
+.bar i{height:9px;border-radius:10px;background:linear-gradient(to right,#f59d16 var(--size),#efefef var(--size))}
+.repo{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}
+.repo+.repo{border-top:1px solid #eee}
+.repo svg{color:var(--accent)}
+.preview .visit{padding-top:18px;border-top:1px solid #eee;display:flex;align-items:center;gap:8px}
+@media(max-width:410px){
+ .bar,.repo{font-size:14px;gap:8px}
+ .bar{grid-template-columns:54px 1fr 28px}
 }
